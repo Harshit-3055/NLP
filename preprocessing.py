@@ -21,8 +21,8 @@ def get_tokenizer(model_name: str = "bert-base-uncased"):
 
 def preprocess_training_data(dataset, tokenizer, max_length: int = 384):
 
-    questions = [q.strip() for q in dataset["question"]]
-    contexts  = list(dataset["context"])
+    questions = [str(q).strip() for q in dataset["question"]]
+    contexts  = [str(c) for c in dataset["context"]]
 
     tok = tokenizer(
         questions,
@@ -83,8 +83,8 @@ def preprocess_training_data(dataset, tokenizer, max_length: int = 384):
 
 def preprocess_validation_data(dataset, tokenizer, max_length: int = 384):
 
-    questions = [q.strip() for q in dataset["question"]]
-    contexts  = list(dataset["context"])
+    questions = [str(q).strip() for q in dataset["question"]]
+    contexts  = [str(c) for c in dataset["context"]]
 
     tok = tokenizer(
         questions,
