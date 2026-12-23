@@ -1,3 +1,5 @@
+<img src="docs/banner.svg" alt="Lighter BERT training. Four ways to fine-tune BERT, compared on speed and accuracy." width="100%">
+
 # Improving BERT Fine-Tuning Efficiency
 
 A comparative study of parameter-efficient fine-tuning methods for BERT on the SQuAD v1.1 extractive question answering task. This project implements and benchmarks **four** different fine-tuning strategies to evaluate the trade-offs between model performance, training time, and the number of trainable parameters.
@@ -104,7 +106,7 @@ Loads `BertForQuestionAnswering` and updates all parameters using AdamW optimize
 
 ### LoRA (Low-Rank Adaptation)
 
-Uses the HuggingFace PEFT library to inject low-rank decomposition matrices into the **query** and **value** projection layers across all 12 attention heads.
+Uses the HuggingFace PEFT library to inject low-rank decomposition matrices into the **query** and **value** projection layers of all 12 transformer layers.
 
 - **Rank (r):** 8
 - **Alpha (α):** 16
@@ -141,7 +143,7 @@ Text normalization includes: lowercasing, removing articles (`a`, `an`, `the`), 
 
 ## Results & Output
 
-After running all experiments, the following outputs are generated:
+The notebook here is saved without its results, so run it to get the numbers. It then creates:
 
 | Output | Location | Description |
 |--------|----------|-------------|
